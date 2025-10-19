@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Phanthao ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Marck+Script&display=swap" rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=La+Belle+Aurore&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primario: #fff;
+            --fondo: #ffebf2;
+            --fondo-sobre: #ffe3ed;
+            --solapa-sobre: #ffccd5;
+            --cuerpo-sobre: #ffc1d1;
+            --sombra: rgba(0, 0, 0, 0.2);
+            --texto: #003049;
+            --corazon: #ff477e;
+        }
+
+        body {
+            background: var(--fondo);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        h1 {
+            font-family: "Marck Script", serif;
+            text-align: center;
+            font-size: 60px;
+            margin-bottom: 40px;
+            color: #444;
+        }
+
+        .contenedor {
+            width: 400px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .envoltura-sobre {
+            position: relative;
+            background-color: var(--fondo-sobre);
+            box-shadow: 0 0 40px var(--sombra);
+            border-radius: 15px;
+        }
+
+        .sobre {
+            position: relative;
+            width: 400px;
+            height: 300px;
+        }
+
+        .sobre::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 4;
+            border-top: 180px solid var(--solapa-sobre);
+            border-right: 200px solid transparent;
+            border-left: 200px solid transparent;
+            transform-origin: top;
+            transition: all 0.5s ease-in-out 0.7s;
+            border-radius: 10px;
+        }
+
+        .solapa-derecha,
+        .solapa-izquierda {
+            position: absolute;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--cuerpo-sobre);
+            border-radius: 10px;
+        }
+
+        .solapa-derecha {
+            right: 0;
+            clip-path: polygon(100% 0, 0 100%, 100% 100%);
+        }
+
+        .solapa-izquierda {
+            left: 0;
+            clip-path: polygon(0 0, 0 100%, 100% 100%);
+        }
+
+
+        .carta {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--primario);
+            text-align: center;
+            box-shadow: 0 0 5px var(--sombra);
+            padding: 20px;
+            border-radius: 10px;
+            transition: transform .5s ease-in-out;
+        }
+
+        .contenido {
+            /* font-family: "Gill Sans", Calibri, sans-serif; */
+            font-family: "La Belle Aurore", cursive;
+            color: var(--texto);
+            text-align: left;
+            font-size: 14px;
+            border: 3px dotted var(--texto);
+            padding: 10px;
+            height: 100%;
+            line-height: 20px;
+            cursor: pointer;
+            overflow-y: auto;
+        }
+
+        .corazon {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 30px;
+            height: 30px;
+            background-color: var(--corazon);
+            transform: translate(-50%, 0) rotate(45deg);
+            transition: transform 0.5s ease-in-out 1s;
+            z-index: 999;
+            cursor: pointer;
+        }
+
+        .corazon::before,
+        .corazon::after {
+            content: "";
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background-color: var(--corazon);
+            border-radius: 100%;
+        }
+
+        .corazon::before {
+            top: -15px;
+        }
+
+        .corazon::after {
+            right: 15px;
+        }
+
+        /* Hiệu ứng khi mở thư */
+        .abierto .sobre::before {
+            transform: rotateX(180deg);
+            z-index: 0;
+        }
+
+        .abierto .corazon {
+            transform: rotate(90deg);
+            transition-delay: 0.4s;
+        }
+
+        .carta.mostrar-carta {
+            transform: translateY(-290px);
+        }
+
+        .carta.abierta {
+            z-index: 10000;
+        }
+
+        /* Hiệu ứng trái tim lấp lánh nền */
+        canvas {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            top: 0;
+            left: 0;
+        }
+
+        @media screen and (max-width: 450px) {
+            .contenedor {
+                width: 300px;
+            }
+
+            .sobre {
+                width: 300px;
+                height: 250px;
+            }
+
+            .sobre::before {
+                border-top: 150px solid var(--solapa-sobre);
+                border-right: 150px solid transparent;
+                border-left: 150px solid transparent;
+            }
+
+            h1 {
+                font-size: 32px;
+                margin-bottom: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <h1>💌 Happy Women's Day 💕</h1>
+    <canvas id="heartCanvas"></canvas>
+
+    <div class="contenedor">
+        <div class="envoltura-sobre">
+            <div class="sobre">
+                <div class="carta">
+                    <div class="contenido">
+                        <strong>Phanthao nè 💖</strong>
+                        <p>
+                        <p style="text-align: center; line-height: 1.8; font-size: 15px;">
+                            Thứ Hai 20/10/2025 là ngày <br>
+                            <strong>“Phụ Nữ Việt Nam” 🌷</strong><br><br>
+
+                            Chúc Người Đẹp có một ngày lễ trọn vẹn niềm vui,
+                            ngập tràn hạnh phúc bên gia đình và những người thân yêu. 💕<br><br>
+
+                            Mong Người Đẹp có thể trút bỏ hết mọi muộn phiền.
+                            Bao nhiêu hạnh phúc đều là của cậu.
+                            Mong cậu luôn sống thật hạnh phúc, vững vàng,
+                            chẳng còn bận âu lo.
+                            Dẫu cho cuộc đời có gian nan thì cậu vẫn luôn vững vàng. 🌸<br><br>
+
+                            Luôn tươi cười rạng ngời
+                            và có cuộc sống luôn vui vẻ,
+                            hạnh phúc an nhiên Người Đẹp nhé. 🌷❤️💐
+                        </p>
+
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="corazon"></div>
+            <div class="solapa-derecha"></div>
+            <div class="solapa-izquierda"></div>
+        </div>
+    </div>
+
+    <script>
+        // Animation mở/đóng thư
+        const envoltura = document.querySelector(".envoltura-sobre");
+        const carta = document.querySelector(".carta");
+
+        document.addEventListener("click", (e) => {
+            if (
+                e.target.matches(".sobre, .solapa-derecha, .solapa-izquierda, .corazon")
+            ) {
+                envoltura.classList.toggle("abierto");
+                if (!carta.classList.contains("abierta")) {
+                    setTimeout(() => {
+                        carta.classList.add("mostrar-carta");
+                        setTimeout(() => {
+                            carta.classList.remove("mostrar-carta");
+                            carta.classList.add("abierta");
+                        }, 500);
+                    }, 1000);
+                }
+            } else if (e.target.matches(".envoltura-sobre *")) {
+                envoltura.classList.remove("abierto");
+                if (carta.classList.contains("abierta")) {
+                    carta.classList.remove("abierta");
+                }
+            }
+        });
+
+        // Hiệu ứng trái tim bay nền
+        const canvas = document.getElementById("heartCanvas");
+        const ctx = canvas.getContext("2d");
+        let hearts = [];
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener("resize", resizeCanvas);
+        resizeCanvas();
+
+        function createHeart() {
+            return {
+                x: Math.random() * canvas.width,
+                y: canvas.height + Math.random() * 100,
+                size: Math.random() * 4 + 2,
+                speed: Math.random() * 2 + 1,
+                alpha: Math.random() * 0.6 + 0.3,
+                color: `hsl(${Math.random() * 30 + 330},100%,70%)`,
+            };
+        }
+
+        function drawHeart(x, y, size, color, alpha) {
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.scale(size / 15, size / 15);
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.bezierCurveTo(-10, -10, -15, 5, 0, 15);
+            ctx.bezierCurveTo(15, 5, 10, -10, 0, 0);
+            ctx.globalAlpha = alpha;
+            ctx.fillStyle = color;
+            ctx.fill();
+            ctx.restore();
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            if (hearts.length < 100) hearts.push(createHeart());
+            hearts.forEach((h, i) => {
+                h.y -= h.speed;
+                drawHeart(h.x, h.y, h.size, h.color, h.alpha);
+                if (h.y < -10) hearts.splice(i, 1);
+            });
+            requestAnimationFrame(animate);
+        }
+        animate();
+    </script>
+</body>
+
+</html>
